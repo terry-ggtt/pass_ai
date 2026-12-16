@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="554" viewBox="0 0 1140 554" role="img" aria-label="02    LangGraph 生成与质量控制">
+  <defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6" fill="#486678"/></marker></defs>
+  <rect width="1140" height="554" rx="18" fill="#f4f8fa"/>
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <text x="32" y="44" font-size="25" fill="#122d40" font-weight="700">02    LangGraph 生成与质量控制</text>
+  <text x="32" y="73" font-size="16" fill="#49697a">Worker 在生成前读取当前题目和授权来源。图内只接收可用证据，最终写入由 PostgreSQL 租约保护。</text>
+  <path d="M236 150 H294" fill="none" stroke="#486678" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M524 150 H581" fill="none" stroke="#486678" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M811 150 H869" fill="none" stroke="#486678" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M989 188 V260" fill="none" stroke="#486678" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M869 298 H811" fill="none" stroke="#486678" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M581 298 H524" fill="none" stroke="#486678" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M294 298 H236" fill="none" stroke="#486678" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M632 260 V221 H133 V260" fill="none" stroke="#486678" stroke-width="2" marker-end="url(#arrow)"/><text x="382" y="212" font-size="14" text-anchor="middle" fill="#455e6b">本地生成且独立验算通过</text>
+<path d="M695 336 V415" fill="none" stroke="#486678" stroke-width="2" marker-end="url(#arrow)"/><text x="732" y="378" font-size="14" text-anchor="middle" fill="#455e6b">可修复</text>
+<path d="M581 453 H551 V148 H581" fill="none" stroke="#486678" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M811 453 H869" fill="none" stroke="#486678" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M989 336 V415" fill="none" stroke="#486678" stroke-width="2" marker-end="url(#arrow)"/><text x="1050" y="378" font-size="14" text-anchor="middle" fill="#455e6b">拒绝或耗尽预算</text>
+<path d="M133 336 V415" fill="none" stroke="#486678" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M411 336 V389 H870 V415" fill="none" stroke="#486678" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="30" y="112" width="206" height="76" rx="9" fill="#fff" stroke="#bdcfdb" stroke-width="1.4"/><text x="133" y="143" text-anchor="middle" font-size="18" font-weight="700" fill="#112e43">任务与证据</text><text x="133" y="169" text-anchor="middle" font-size="14.5" fill="#395565">原题 / 检索 / 可用检查点</text>
+<rect x="294" y="112" width="230" height="76" rx="9" fill="#fff" stroke="#bdcfdb" stroke-width="1.4"/><text x="409" y="143" text-anchor="middle" font-size="18" font-weight="700" fill="#112e43">任务分析</text><text x="409" y="169" text-anchor="middle" font-size="14.5" fill="#395565">证据预算、题型、难度</text>
+<rect x="581" y="112" width="230" height="76" rx="9" fill="#dfeafa" stroke="#85a9d5" stroke-width="1.4"/><text x="696" y="143" text-anchor="middle" font-size="18" font-weight="700" fill="#112e43">生成或复用</text><text x="696" y="169" text-anchor="middle" font-size="14.5" fill="#395565">本地推导 / 模型 / 草稿</text>
+<rect x="869" y="112" width="241" height="76" rx="9" fill="#fff" stroke="#bdcfdb" stroke-width="1.4"/><text x="989.5" y="143" text-anchor="middle" font-size="18" font-weight="700" fill="#112e43">确定性检查</text><text x="989.5" y="169" text-anchor="middle" font-size="14.5" fill="#395565">Schema · 评分点 · 引用 · 重复</text>
+<rect x="869" y="260" width="241" height="76" rx="9" fill="#d6f2eb" stroke="#53a796" stroke-width="1.4"/><text x="989.5" y="291" text-anchor="middle" font-size="18" font-weight="700" fill="#112e43">独立验算与检查点</text><text x="989.5" y="317" text-anchor="middle" font-size="14.5" fill="#395565">SymPy 限定表达式</text>
+<rect x="581" y="260" width="230" height="76" rx="9" fill="#fff" stroke="#bdcfdb" stroke-width="1.4"/><text x="696" y="291" text-anchor="middle" font-size="18" font-weight="700" fill="#112e43">条件路由</text><text x="696" y="317" text-anchor="middle" font-size="14.5" fill="#395565">题目复杂度与验算状态</text>
+<rect x="294" y="260" width="230" height="76" rx="9" fill="#dfeafa" stroke="#85a9d5" stroke-width="1.4"/><text x="409" y="291" text-anchor="middle" font-size="18" font-weight="700" fill="#112e43">独立复核</text><text x="409" y="317" text-anchor="middle" font-size="14.5" fill="#395565">复杂变式可先盲解</text>
+<rect x="30" y="260" width="206" height="76" rx="9" fill="#d6f2eb" stroke="#53a796" stroke-width="1.4"/><text x="133" y="291" text-anchor="middle" font-size="18" font-weight="700" fill="#112e43">通过后保存</text><text x="133" y="317" text-anchor="middle" font-size="14.5" fill="#395565">复核租约与来源版本</text>
+<rect x="581" y="415" width="230" height="76" rx="9" fill="#ffedce" stroke="#d9a550" stroke-width="1.4"/><text x="696" y="446" text-anchor="middle" font-size="18" font-weight="700" fill="#112e43">有限次修复</text><text x="696" y="472" text-anchor="middle" font-size="14.5" fill="#395565">反馈失败类别和具体原因</text>
+<rect x="869" y="415" width="241" height="76" rx="9" fill="#ffedce" stroke="#d9a550" stroke-width="1.4"/><text x="989.5" y="446" text-anchor="middle" font-size="18" font-weight="700" fill="#112e43">保留草稿待人工核对</text><text x="989.5" y="472" text-anchor="middle" font-size="14.5" fill="#395565">阻止错误结果发布</text>
+<rect x="30" y="415" width="494" height="76" rx="9" fill="#fff" stroke="#bdcfdb" stroke-width="1.4"/><text x="277" y="446" text-anchor="middle" font-size="18" font-weight="700" fill="#112e43">分阶段审计</text><text x="277" y="472" text-anchor="middle" font-size="14.5" fill="#395565">记录模型、耗时、Token、计价配置和失败类型</text>
+  <text x="32" y="530" font-size="15" fill="#49697a">线上默认最多自动修复一次。余额、授权和租约错误直接停止。生成的变式仍需用户确认。</text></g>
+</svg>

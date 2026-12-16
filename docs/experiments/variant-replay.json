@@ -1,0 +1,38 @@
+{
+  "A": {
+    "status": "verified",
+    "method": "polynomial_derivative",
+    "steps": [
+      "从题干读取 f(x)=x**3",
+      "逐项求导：3*x**2"
+    ],
+    "reason": ""
+  },
+  "B": {
+    "status": "failed",
+    "method": "polynomial_derivative",
+    "steps": [
+      "从题干读取 f(x)=x**3",
+      "逐项求导：3*x**2"
+    ],
+    "reason": "参考答案与题干独立验算结果不符"
+  },
+  "C": {
+    "status": "failed",
+    "method": "polynomial_derivative",
+    "steps": [
+      "从题干读取 f(x)=x**3",
+      "逐项求导：3*x**2"
+    ],
+    "reason": "参考答案与题干独立验算结果不符"
+  },
+  "D": {
+    "status": "failed",
+    "method": "polynomial_derivative",
+    "steps": [
+      "从题干读取 f(x)=x**3",
+      "逐项求导：3*x**2"
+    ],
+    "reason": "参考答案与题干独立验算结果不符"
+  }
+}

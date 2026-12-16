@@ -1,0 +1,339 @@
+{
+  "version": "private-pages-v1",
+  "sources": {
+    "os": {
+      "name": "《操作系统》题库.pdf",
+      "sha256": "9af456fb7f321a721f7caae9e4f5716f6d3a43e10609a172dac270889a7dfe07"
+    },
+    "ml": {
+      "name": "机器学习综合复习资料(2020级).pdf",
+      "sha256": "4d11cce045876dd970fc5487730dd9103e457ce6aa3845190bcb93b6c73fdf2d"
+    }
+  },
+  "cases": [
+    {
+      "id": "os1",
+      "course": "os",
+      "query": "进程调度和作业调度分别从哪个队列选取对象？",
+      "split": "dev",
+      "status": "pending",
+      "relevance": {
+        "26": 2
+      }
+    },
+    {
+      "id": "os2",
+      "course": "os",
+      "query": "怎样区分死锁预防与动态避免策略？",
+      "split": "dev",
+      "status": "pending",
+      "relevance": {
+        "27": 2
+      }
+    },
+    {
+      "id": "os3",
+      "course": "os",
+      "query": "SPOOLing 这个术语的中文含义是什么？",
+      "split": "dev",
+      "status": "pending",
+      "relevance": {
+        "23": 2
+      }
+    },
+    {
+      "id": "os4",
+      "course": "os",
+      "query": "地址转换为什么用快表，能省去哪次访存？",
+      "split": "dev",
+      "status": "pending",
+      "relevance": {
+        "29": 2
+      }
+    },
+    {
+      "id": "os5",
+      "course": "os",
+      "query": "打印机只有一台，A、B 两个进程如何用互斥量保障输出？",
+      "split": "dev",
+      "status": "pending",
+      "relevance": {
+        "32": 2
+      }
+    },
+    {
+      "id": "os6",
+      "course": "os",
+      "query": "文件 file_a 在 mengqc 下的绝对路径是什么？",
+      "split": "dev",
+      "status": "pending",
+      "relevance": {
+        "39": 2
+      }
+    },
+    {
+      "id": "os7",
+      "course": "os",
+      "query": "页刚被换出又要换入，这种频繁切换叫什么？",
+      "split": "dev",
+      "status": "pending",
+      "relevance": {
+        "24": 2
+      }
+    },
+    {
+      "id": "os8",
+      "course": "os",
+      "query": "比较 FIFO 和 LRU 的缺页次数与淘汰页号。",
+      "split": "dev",
+      "status": "pending",
+      "relevance": {
+        "37": 2
+      }
+    },
+    {
+      "id": "os9",
+      "course": "os",
+      "query": "生产者和消费者各自的两次 P 操作次序能交换吗？",
+      "split": "dev",
+      "status": "pending",
+      "relevance": {
+        "30": 2
+      }
+    },
+    {
+      "id": "os10",
+      "course": "os",
+      "query": "虚拟存储器容量上限以及基本特征",
+      "split": "dev",
+      "status": "pending",
+      "relevance": {
+        "28": 2
+      }
+    },
+    {
+      "id": "os11",
+      "course": "os",
+      "query": "如何划分三级处理机调度，各级承担什么职责？",
+      "split": "dev",
+      "status": "pending",
+      "relevance": {
+        "26": 2
+      }
+    },
+    {
+      "id": "os12",
+      "course": "os",
+      "query": "逻辑地址 1011 在每页 1024 字节时如何拆成 P 和 D？",
+      "split": "dev",
+      "status": "pending",
+      "relevance": {
+        "36": 2
+      }
+    },
+    {
+      "id": "os13",
+      "course": "os",
+      "query": "UNIX 下复制文件的命令和 Linux 移动命令",
+      "split": "holdout",
+      "status": "pending",
+      "relevance": {
+        "18": 2
+      }
+    },
+    {
+      "id": "os14",
+      "course": "os",
+      "query": "虚拟设备依靠哪些硬件与系统程序来实现？",
+      "split": "holdout",
+      "status": "pending",
+      "relevance": {
+        "31": 2
+      }
+    },
+    {
+      "id": "os15",
+      "course": "os",
+      "query": "为什么一次性静态分配可以破坏死锁条件？",
+      "split": "holdout",
+      "status": "pending",
+      "relevance": {
+        "27": 2
+      }
+    },
+    {
+      "id": "os16",
+      "course": "os",
+      "query": "影响缺页率的四个因素有哪些？",
+      "split": "holdout",
+      "status": "pending",
+      "relevance": {
+        "28": 1,
+        "29": 2
+      }
+    },
+    {
+      "id": "ml1",
+      "course": "ml",
+      "query": "已知类别的样本和没有标签的样本分别对应哪种学习方式？",
+      "split": "dev",
+      "status": "pending",
+      "relevance": {
+        "1": 2,
+        "10": 1
+      }
+    },
+    {
+      "id": "ml2",
+      "course": "ml",
+      "query": "网格搜索与交叉验证为什么要配合使用？",
+      "split": "dev",
+      "status": "pending",
+      "relevance": {
+        "15": 2
+      }
+    },
+    {
+      "id": "ml3",
+      "course": "ml",
+      "query": "精确率和召回率的分母有哪些不同？",
+      "split": "dev",
+      "status": "pending",
+      "relevance": {
+        "9": 2
+      }
+    },
+    {
+      "id": "ml4",
+      "course": "ml",
+      "query": "Lasso 用绝对值惩罚为什么会使系数变成零？",
+      "split": "dev",
+      "status": "pending",
+      "relevance": {
+        "21": 2
+      }
+    },
+    {
+      "id": "ml5",
+      "course": "ml",
+      "query": "贷款违约决策树如何为连续年收入选取切分阈值？",
+      "split": "dev",
+      "status": "pending",
+      "relevance": {
+        "30": 1,
+        "31": 2
+      }
+    },
+    {
+      "id": "ml6",
+      "course": "ml",
+      "query": "用四支球队的胜率计算信息熵",
+      "split": "dev",
+      "status": "pending",
+      "relevance": {
+        "25": 2
+      }
+    },
+    {
+      "id": "ml7",
+      "course": "ml",
+      "query": "怎么根据相邻样本的类别决定一个未知点的类别？",
+      "split": "dev",
+      "status": "pending",
+      "relevance": {
+        "13": 2
+      }
+    },
+    {
+      "id": "ml8",
+      "course": "ml",
+      "query": "gamma 和 C 怎样影响 SVM 决策边界复杂程度？",
+      "split": "dev",
+      "status": "pending",
+      "relevance": {
+        "53": 2
+      }
+    },
+    {
+      "id": "ml9",
+      "course": "ml",
+      "query": "PCA 如何用投影方差来决定主成分方向？",
+      "split": "dev",
+      "status": "pending",
+      "relevance": {
+        "67": 2
+      }
+    },
+    {
+      "id": "ml10",
+      "course": "ml",
+      "query": "随机森林为什么比遍历全部属性寻找切分点快？",
+      "split": "dev",
+      "status": "pending",
+      "relevance": {
+        "50": 2
+      }
+    },
+    {
+      "id": "ml11",
+      "course": "ml",
+      "query": "K 均值算法局部最优问题及优缺点",
+      "split": "dev",
+      "status": "pending",
+      "relevance": {
+        "60": 2
+      }
+    },
+    {
+      "id": "ml12",
+      "course": "ml",
+      "query": "如何用下山找到谷底来理解梯度下降？",
+      "split": "dev",
+      "status": "pending",
+      "relevance": {
+        "18": 2
+      }
+    },
+    {
+      "id": "ml13",
+      "course": "ml",
+      "query": "硬投票和软投票在利用分类概率上有什么不同？",
+      "split": "holdout",
+      "status": "pending",
+      "relevance": {
+        "47": 2
+      }
+    },
+    {
+      "id": "ml14",
+      "course": "ml",
+      "query": "癌症分类数据集的样本量和特征维数分别是多少？",
+      "split": "holdout",
+      "status": "pending",
+      "relevance": {
+        "4": 2
+      }
+    },
+    {
+      "id": "ml15",
+      "course": "ml",
+      "query": "近邻数取值很小时预测有什么风险？",
+      "split": "holdout",
+      "status": "pending",
+      "relevance": {
+        "14": 2
+      }
+    },
+    {
+      "id": "ml16",
+      "course": "ml",
+      "query": "异常值会如何影响极差归一化的鲁棒性？",
+      "split": "holdout",
+      "status": "pending",
+      "relevance": {
+        "6": 1,
+        "7": 2
+      }
+    }
+  ]
+}

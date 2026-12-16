@@ -1,0 +1,55 @@
+{
+  "backend": {
+    "command": "python -m pytest -q -p no:cacheprovider backend/tests --tb=short",
+    "suite": 245,
+    "passed": 244,
+    "failed": 1,
+    "seconds": 81.73,
+    "failure": "test_quality_retry_changes_cache_identity_but_transport_retry_preserves_it",
+    "reproduced_with_equal_timestamps": true,
+    "fix": "monotonic semantic retry sequence within course and resource",
+    "after_fix": {
+      "target": "backend/tests/test_speed_courses.py",
+      "passed": 7,
+      "failed": 0,
+      "seconds": 6.81
+    },
+    "full_suite_after_last_fix": false
+  },
+  "migration": {
+    "from": "96d0697ec7b2",
+    "head": "1d0bb71891bc",
+    "alembic_check": "No new upgrade operations detected."
+  },
+  "env": {
+    "python": "3.12.14",
+    "database": "PostgreSQL 17",
+    "queue": "Redis 7",
+    "qdrant": "1.15.5",
+    "uv_pip_check": "118 packages compatible",
+    "container_pip_check": "No broken requirements found."
+  },
+  "application": {
+    "docker_image": "sha256:794c6cdd35f4c7be05ca997930aa434c268e25162938c0346a9b1e3dc9ac606b",
+    "api_healthy": true,
+    "worker_healthy": true,
+    "frontend_build": "tsc --noEmit && vite build",
+    "bootstrap": "fresh isolated volumes, then upgrade checked",
+    "test": "docker-smoke.json"
+  },
+  "not_tested": [
+    "optional PyTorch Docker build",
+    "large-scale load",
+    "public deployment",
+    "expert-reviewed real teaching labels",
+    "full browser E2E suite"
+  ],
+  "retrieval": {
+    "same_legacy_top3": 24,
+    "dev_count": 24,
+    "holdout_count": 8,
+    "status": "pending",
+    "independently_reviewed": 0,
+    "bge_onnx_sha256": "1294ea4b6331115a353d81f96b85e8c8d7fdcc284453d5b2fab5b016230aad38"
+  }
+}

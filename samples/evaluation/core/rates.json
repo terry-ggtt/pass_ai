@@ -1,0 +1,18 @@
+{
+  "currency": "CNY",
+  "snapshot": "2026-12-15",
+  "scenario": "Peak estimate. PG calls 2026-12-16 03:57:42 to 03:57:49 UTC. Not invoice.",
+  "source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+  "per_million": [
+    "input_miss",
+    "input_hit",
+    "output"
+  ],
+  "rates": {
+    "deepseek-flash": [
+      2,
+      0.04,
+      8
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "dataset": "arithmetic-v1",
+  "sha256": "fa040422d642b51ea07baacf3d336c81807543bd284530ae68689e064ba24253",
+  "status": "synthetic",
+  "planned": 4,
+  "attempted": 4,
+  "success": 4,
+  "calls": 0,
+  "correct": 4,
+  "tokens": 0,
+  "tokens_per_success": 0.0,
+  "rows": [
+    {
+      "id": "a1",
+      "success": true,
+      "correct": true,
+      "answer": "b",
+      "route": "sympy",
+      "citations": [
+        "a1"
+      ],
+      "ms": 44.12,
+      "calls": []
+    },
+    {
+      "id": "a2",
+      "success": true,
+      "correct": true,
+      "answer": "false",
+      "route": "sympy",
+      "citations": [
+        "a2"
+      ],
+      "ms": 2.75,
+      "calls": []
+    },
+    {
+      "id": "a3",
+      "success": true,
+      "correct": true,
+      "answer": "17",
+      "route": "sympy",
+      "citations": [
+        "a3"
+      ],
+      "ms": 2.45,
+      "calls": []
+    },
+    {
+      "id": "a4",
+      "success": true,
+      "correct": true,
+      "answer": "b",
+      "route": "sympy",
+      "citations": [
+        "a4"
+      ],
+      "ms": 2.77,
+      "calls": []
+    }
+  ]
+}

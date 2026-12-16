@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="628" viewBox="0 0 1140 628" role="img" aria-label="01    课程检索与证据回填">
+  <defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6" fill="#486678"/></marker></defs>
+  <rect width="1140" height="628" rx="18" fill="#f4f8fa"/>
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <text x="32" y="44" font-size="25" fill="#122d40" font-weight="700">01    课程检索与证据回填</text>
+  <text x="32" y="73" font-size="16" fill="#49697a">写入与查询使用同一套切分规则。私有课程与经审核的共享资料分别校验权限。</text>
+  <path d="M226 151 H283" fill="none" stroke="#486678" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M512 151 H570" fill="none" stroke="#486678" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M822 151 H879" fill="none" stroke="#486678" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M226 340 H253 V279 H282" fill="none" stroke="#486678" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M226 340 H253 V401 H282" fill="none" stroke="#486678" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M514 279 H543 V340 H571" fill="none" stroke="#486678" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M514 401 H543 V340 H571" fill="none" stroke="#486678" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M743 340 H799" fill="none" stroke="#486678" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M955 378 V490" fill="none" stroke="#486678" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M799 528 H727" fill="none" stroke="#486678" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M437 528 H362" fill="none" stroke="#486678" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M994 189 V241 H695 V215 H398 V241" fill="none" stroke="#486678" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M514 421 H624 V460 H861 V490" fill="none" stroke="#486678" stroke-width="2" marker-end="url(#arrow)"/><text x="737" y="450" font-size="14" text-anchor="middle" fill="#455e6b">单通道直接返回排序</text>
+  <rect x="30" y="113" width="196" height="76" rx="9" fill="#fff" stroke="#bdcfdb" stroke-width="1.4"/><text x="128" y="144" text-anchor="middle" font-size="18" font-weight="700" fill="#112e43">文档修订</text><text x="128" y="170" text-anchor="middle" font-size="14.5" fill="#395565">页码 · 版面 · 定位</text>
+<rect x="283" y="113" width="229" height="76" rx="9" fill="#fff" stroke="#bdcfdb" stroke-width="1.4"/><text x="397.5" y="144" text-anchor="middle" font-size="18" font-weight="700" fill="#112e43">切分策略</text><text x="397.5" y="170" text-anchor="middle" font-size="14.5" fill="#395565">定长窗口 / 章节与题解</text>
+<rect x="570" y="113" width="252" height="76" rx="9" fill="#dfeafa" stroke="#85a9d5" stroke-width="1.4"/><text x="696" y="144" text-anchor="middle" font-size="18" font-weight="700" fill="#112e43">BGE 子片段向量</text><text x="696" y="170" text-anchor="middle" font-size="14.5" fill="#395565">复用内容摘要相同的向量</text>
+<rect x="879" y="113" width="231" height="76" rx="9" fill="#d6f2eb" stroke="#53a796" stroke-width="1.4"/><text x="994.5" y="144" text-anchor="middle" font-size="18" font-weight="700" fill="#112e43">发布修订</text><text x="994.5" y="170" text-anchor="middle" font-size="14.5" fill="#395565">PostgreSQL 校验后生效</text>
+<rect x="30" y="302" width="196" height="76" rx="9" fill="#fff" stroke="#bdcfdb" stroke-width="1.4"/><text x="128" y="333" text-anchor="middle" font-size="18" font-weight="700" fill="#112e43">课程内查询</text><text x="128" y="359" text-anchor="middle" font-size="14.5" fill="#395565">校验所有者或有效授权</text>
+<rect x="282" y="241" width="232" height="76" rx="9" fill="#dfeafa" stroke="#85a9d5" stroke-width="1.4"/><text x="398" y="272" text-anchor="middle" font-size="18" font-weight="700" fill="#112e43">Dense</text><text x="398" y="298" text-anchor="middle" font-size="14.5" fill="#395565">BGE + Qdrant</text>
+<rect x="282" y="363" width="232" height="76" rx="9" fill="#d6f2eb" stroke="#53a796" stroke-width="1.4"/><text x="398" y="394" text-anchor="middle" font-size="18" font-weight="700" fill="#112e43">BM25</text><text x="398" y="420" text-anchor="middle" font-size="14.5" fill="#395565">汉字单字与双字、术语</text>
+<rect x="571" y="302" width="172" height="76" rx="9" fill="#fff" stroke="#bdcfdb" stroke-width="1.4"/><text x="657" y="333" text-anchor="middle" font-size="18" font-weight="700" fill="#112e43">RRF</text><text x="657" y="359" text-anchor="middle" font-size="14.5" fill="#395565">仅组合通道启用</text>
+<rect x="799" y="302" width="311" height="76" rx="9" fill="#dfeafa" stroke="#85a9d5" stroke-width="1.4"/><text x="954.5" y="333" text-anchor="middle" font-size="18" font-weight="700" fill="#112e43">本机交叉编码器 · 可选</text><text x="954.5" y="359" text-anchor="middle" font-size="14.5" fill="#395565">BGE Reranker 对候选重排</text>
+<rect x="799" y="490" width="311" height="76" rx="9" fill="#d6f2eb" stroke="#53a796" stroke-width="1.4"/><text x="954.5" y="521" text-anchor="middle" font-size="18" font-weight="700" fill="#112e43">再次检查权限与修订</text><text x="954.5" y="547" text-anchor="middle" font-size="14.5" fill="#395565">剔除过期、撤回和越权结果</text>
+<rect x="437" y="490" width="290" height="76" rx="9" fill="#fff" stroke="#bdcfdb" stroke-width="1.4"/><text x="582" y="521" text-anchor="middle" font-size="18" font-weight="700" fill="#112e43">回填父片段与去重</text><text x="582" y="547" text-anchor="middle" font-size="14.5" fill="#395565">保留子片段位置和跨页依据</text>
+<rect x="30" y="490" width="332" height="76" rx="9" fill="#d6f2eb" stroke="#53a796" stroke-width="1.4"/><text x="196" y="521" text-anchor="middle" font-size="18" font-weight="700" fill="#112e43">证据上下文</text><text x="196" y="547" text-anchor="middle" font-size="14.5" fill="#395565">任务预算、来源、分数、阶段用时</text>
+  <text x="32" y="604" font-size="15" fill="#49697a">默认使用 BM25。Dense 独立运行时也跳过融合。检索为空时返回原因，生成端还会检查已授权的原题依据。</text></g>
+</svg>

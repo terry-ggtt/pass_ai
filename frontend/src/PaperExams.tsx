@@ -1,0 +1,57 @@
+import {StudyEmpty} from './StudyJourney';
+import {useEffect,useRef,useState} from 'react';
+import {api,type Row} from './api';
+import {readPosition,savePosition} from './navigation';
+import QuestionContent from './QuestionContent';
+import QuestionFigures from './QuestionFigures';
+import MathText from './MathText';
+
+const types:Row={choice:'选择题',fill:'填空题',true_false:'判断题',short:'简答题',calculation:'计算题',proof:'证明题',essay:'论述/案例题'};
+
+/** Display complete recursive type/count/marks tree from nodes; labels never infer unknown child scoring. */
+function Structure({nodes}:{nodes:Row[]}){return <ol>{nodes.map((n,i)=><li key={i}>{types[n.type]} · {n.score==null?'小问分值未标注':n.score+' 分'}{n.options>0?` · ${n.options} 个选项`:''}{n.children?.length>0&&<Structure nodes={n.children}/>}</li>)}</ol>;}
+
+/** Render safe frozen exam with server deadline, CAS save and explicit submit; exam/onChanged are current owned data. */
+function Runner({base,exam,jobs,onChanged,onBack}:{base:string,exam:Row,jobs:Row[],onChanged:()=>Promise<void>,onBack:()=>void}){
+  const [responses,setResponses]=useState<Row>(exam.responses),[version,setVersion]=useState(exam.save_version),[busy,setBusy]=useState(false),[error,setError]=useState(''),[remaining,setRemaining]=useState(0),[savedAt,setSavedAt]=useState('');
+  const lock=useRef(false);
+  /** Track server-relative time; returning to an existing exam preserves its deadline and saved answers. */
+  useEffect(()=>{const offset=Date.parse(exam.server_time)-Date.now();const tick=()=>setRemaining(Math.max(0,Math.floor((Date.parse(exam.deadline)-Date.now()-offset)/1000)));tick();const timer=setInterval(tick,1000);return()=>clearInterval(timer);},[exam.deadline,exam.server_time]);
+  /** Save responses against version; submit only after a successful save while time remains, otherwise submit the saved answer snapshot. */
+  async function persist(submit=false){if(lock.current)return false;lock.current=true;setBusy(true);setError('');try{if(remaining>0){const saved=await api(base+`/exams/${exam.id}/responses`,{responses,expected_version:version},'PUT');setVersion(saved.save_version);setSavedAt(new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'}));}if(submit)await api(base+`/exams/${exam.id}/submit`,{});await onChanged();return true;}catch(e){setError((e as Error).message);return false;}finally{setBusy(false);lock.current=false;}}
+  /** Retry only the current failed grading job; existing saved responses and frozen exam remain unchanged. */
+  async function retryGrade(id:string){if(lock.current)return;lock.current=true;setBusy(true);setError('');try{await api(base+'/jobs/'+id+'/retry',{});await onChanged();}catch(e){setError((e as Error).message);}finally{lock.current=false;setBusy(false);}}
+  const grading=jobs.find(j=>j.kind==='grade'&&j.resource_id===exam.id);
+  const active=exam.state==='in_progress';
+  return <section className="panel exam-runner"><div className="section-head exam-runner-head"><h2>{exam.title}</h2><span>{active?`剩余 ${Math.floor(remaining/60)}:${String(remaining%60).padStart(2,'0')}`:exam.state==='submitted'?'正在评分':'考试结果'}</span><button disabled={busy} onClick={async()=>{if(!active||await persist())onBack();}}>{active?(remaining>0?'保存并返回模拟卷列表':'返回列表（仅保留已保存作答）'):'返回模拟卷列表'}</button></div>{error&&<p role="alert" className="notice">{error}</p>}
+    {exam.items.map((item:Row,i:number)=><section className="exam-question" key={item.id}><h3>第 {i+1} 题 · {item.content.score} 分</h3><QuestionContent content={active&&item.content.type==='choice'&&!item.content.children?.length?{...item.content,options:{}}:item.content}/>{active&&<>{item.content.type==='choice'&&!item.content.children?.length?Object.entries(item.content.options||{}).map(([key,value])=><label className="check" key={key}><input type="radio" name={item.id} disabled={!remaining||busy} checked={responses[item.id]===key} onChange={()=>setResponses({...responses,[item.id]:key})}/>{key}. <MathText>{String(value)}</MathText><QuestionFigures figures={item.content.figures} option={key}/></label>):<label>第 {i+1} 题作答（多个小问请分别注明编号）<textarea disabled={!remaining||busy} value={responses[item.id]||''} onChange={e=>setResponses({...responses,[item.id]:e.target.value})}/></label>}</>}{!active&&<details><summary>参考答案</summary><MathText>{item.content.reference_answer}</MathText></details>}</section>)}
+    {active&&<div className="actions exam-save-bar"><p className="muted" role="status">{savedAt?'上次保存 '+savedAt+' · 修改后请再次保存':'请及时保存作答，离开前可选择“保存并返回”'}；到时后只能提交已保存内容。</p><button disabled={busy||!remaining} onClick={()=>void persist()}>保存作答</button><button className="primary" disabled={busy} onClick={()=>void persist(true)}>{busy?'正在提交…':'交卷'}</button></div>}
+    {exam.state==='submitted'&&(grading?.state==='failed'?<div role="alert" className="notice"><p>评分暂未完成：{grading.error}</p><button disabled={busy} onClick={()=>void retryGrade(grading.id)}>重试评分</button></div>:<p role="status">已交卷，正在逐题评分；完成后自动显示。</p>)}
+    {exam.grading.items&&<section className="grade"><h2>{exam.grading.score} / {exam.grading.max_score} 分</h2><p>AI 参考评分，不等同于教师阅卷结果。</p>{exam.grading.items.map((g:Row)=><div key={g.item_id}><h3>{g.score} / {g.max_score} 分</h3><MathText>{g.feedback}</MathText>{g.points.map((p:Row,i:number)=><div key={i}><MathText>{p.point}</MathText><span>{p.awarded} 分</span><MathText>{p.reason}</MathText></div>)}</div>)}</section>}
+  </section>;
+}
+
+/** Coordinate templates and owned exams/jobs for base; consented gates generation, onChanged refreshes data, optional onNavigate opens prerequisites and onAuthorize opens account consent. Returns resumable exams and an explicit generation form. */
+export default function PaperExams({base,exams,jobs,onChanged,consented,onNavigate,onAuthorize}:{base:string,exams:Row[],jobs:Row[],onChanged:()=>Promise<void>,consented:boolean,onNavigate?:(tab:string)=>void,onAuthorize?:()=>void}){
+  const [templates,setTemplates]=useState<Row[]>([]),[selected,setSelected]=useState(''),[minutes,setMinutes]=useState(90),[ack,setAck]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(''),[active,setActive]=useState(()=>String(readPosition('paper:'+base).examId||'')),[loading,setLoading]=useState(true);
+  const screenRef=useRef<HTMLDivElement>(null);
+  const lock=useRef(false);
+  /** Fetch currently recognized source structure once per course; failed reads offer retry without a new generation request. */
+  async function load(){setLoading(true);try{setTemplates(await api(base+'/paper-simulations/templates'));setError('');}catch(e){setError((e as Error).message);}finally{setLoading(false);}}
+  useEffect(()=>{void load();},[base]);
+  /** Run one explicit command operation, preventing double submissions and refreshing owned views after completion. */
+  async function action(operation:()=>Promise<void>){if(lock.current)return;lock.current=true;setBusy(true);setError('');try{await operation();await onChanged();}catch(e){setError((e as Error).message);}finally{setBusy(false);lock.current=false;}}
+  const source=templates.find(t=>(t.key||t.id)===selected),exam=exams.find(e=>e.id===active),tasks=jobs.filter(j=>j.kind==='paper_generate');
+  /** Persist only owned exam ID and focus its independent answer view after current data arrives; no answers enter browser storage. */
+  useEffect(()=>{savePosition('paper:'+base,{examId:active});if(exam&&exam.state!=='prepared'){screenRef.current?.focus({preventScroll:true});screenRef.current?.scrollIntoView({block:'start'});}},[base,active,exam?.state]);
+  if(exam&&exam.state!=='prepared')return <div ref={screenRef} tabIndex={-1} role="region" aria-label="模拟考试答题视图"><Runner key={exam.id+exam.state} base={base} exam={exam} jobs={jobs} onChanged={onChanged} onBack={()=>setActive('')}/></div>;
+  return <><section className="exam-entry-intro"><span className="eyebrow">检验理解 · 复盘不足</span><h2>像考试一样，完整练一次</h2><p>先准备模拟卷，开始后再计时；已有考试可以继续作答或查看结果。</p></section>  <section className="panel"><h2>我的模拟卷</h2>{!exams.some(e=>e.mode==='generated_template')&&<p className="muted">还没有模拟卷。从下方选择模板并确认结构，生成后即可开始。</p>}{exams.filter(e=>e.mode==='generated_template').map(e=><div className="path-row" key={e.id}><span>{e.title} · {e.state==='prepared'?'已就绪':e.state==='in_progress'?'考试中':e.state==='submitted'?'评分中':'已评分'}</span><button disabled={busy} onClick={()=>void action(async()=>{if(e.state==='prepared'||e.state==='in_progress')await api(base+'/paper-simulations/'+e.id+'/start',{});setActive(e.id);})}>{e.state==='prepared'?'开始考试':e.state==='in_progress'?'继续考试':'查看结果'}</button></div>)}</section><section className="panel exam-create-panel"><div className="section-head"><h2>按原卷结构生成新模拟题</h2><button onClick={()=>void load()}>重新读取模板</button></div><p className="muted">① 选择原卷 → ② 核对结构与时长 → ③ 生成模拟卷 → ④ 开始限时作答</p><details className="material-guide"><summary>生成规则与 AI 使用说明</summary><p>保留原卷题型、题数、小问与分值，生成新题；每道大题通常需生成和审核两次模型调用，已完成部分会保留。结构校验通过后开放考试，部分答案仍需核对。</p></details>{loading&&<p role="status">正在读取可用试卷模板…</p>}{!loading&&!templates.length&&!error&&<StudyEmpty title="先准备一份试卷模板" description="在课程资料中上传试卷并核对题目结构，读取成功后会出现在这里。" actionLabel="前往课程资料" onAction={onNavigate?()=>onNavigate('documents'):undefined}/>}{templates.length>0&&<><label>选择模板试卷<select value={selected} onChange={e=>{setSelected(e.target.value);setAck(false);}}><option value="">请选择历史试卷</option>{templates.map(t=><option key={t.key||t.id} value={t.key||t.id}>{t.filename}{t.paper_label?' · '+t.paper_label:''}{t.ready?'':' · 模板待完善'}</option>)}</select></label>
+    {source&&<><p>{source.ready?`${source.structure.length} 道大题 · 总分 ${source.total_score}`:source.reason}</p><Structure nodes={source.structure}/>{!source.complete&&<p className="notice">原卷完整性尚未核验；当前只能按上方已识别的题目结构生成，不能认定覆盖原文件全部内容。</p>}<label className="check"><input type="checkbox" checked={ack} onChange={e=>setAck(e.target.checked)}/>我已核对当前模板结构，确认生成新模拟题（将使用 AI）</label></>}
+    <label>考试时长（分钟）<input type="number" min={1} max={180} value={minutes} onChange={e=>setMinutes(+e.target.value)}/></label>
+    <button className="primary" disabled={busy||!source?.ready||!ack||!consented||!Number.isInteger(minutes)||minutes<1||minutes>180||tasks.some(t=>['queued','running'].includes(t.state)&&t.resource_id===source?.id)} onClick={()=>void action(async()=>{await api(base+'/paper-simulations',{document_id:source!.id,paper_label:source!.paper_label||'',expected_revision:source!.revision,minutes,acknowledge_extracted_structure:ack});})}>生成同结构新试卷</button>{!consented&&<p className="notice">新题生成需要外部 AI 资料处理授权。{onAuthorize&&<button onClick={onAuthorize}>前往个人中心</button>}</p>}</> }{error&&<p role="alert" className="notice">{error}</p>}
+  </section>
+  {tasks.length>0&&<section className="panel exam-generation-progress"><h2>生成进度</h2>{!tasks.length&&<p>尚未生成模拟卷。</p>}{tasks.map(t=><div className="task-row" key={t.id}><div className="grow"><strong>{templates.find(s=>s.id===t.resource_id)?.filename||'模拟卷'}</strong><p>{t.state==='succeeded'?'全部生成并通过结构校验':t.state==='failed'?'生成失败，已完成题目保留':t.state==='retried'?'已提交重试':'正在逐题生成与审核'}</p>{t.result.progress&&<><progress value={t.result.progress.completed} max={t.result.progress.total}/><small>{t.result.progress.completed}/{t.result.progress.total} 道大题</small></>}{t.error&&<p className="notice">{t.error}</p>}</div>{t.state==='failed'&&<button disabled={busy} onClick={()=>void action(async()=>{await api(base+'/jobs/'+t.id+'/retry',{});})}>从失败题继续</button>}</div>)}</section>}
+
+
+  </>;
+}

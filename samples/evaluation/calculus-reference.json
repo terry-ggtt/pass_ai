@@ -1,0 +1,17 @@
+{
+  "dataset": "passai-self-authored-calculus-v1",
+  "curation_status": "provisional_project_reference_not_independently_human_signed",
+  "relevance": {"导数的计算": 1, "导数的定义与几何意义": 3},
+  "questions": [
+    {"id":"2023-1","document_id":"calculus-2023.pdf","page":1,"stem":"函数 f(x)=x^2 的导数是？","knowledge":["导数的计算"],"answer":"B","rubric":[{"point":"选 B","score":5}]},
+    {"id":"2023-2","document_id":"calculus-2023.pdf","page":1,"stem":"说明导数的定义、几何意义并给出例子。","knowledge":["导数的定义与几何意义"],"answer":"导数是函数增量与自变量增量之比的极限","rubric":[{"point":"极限定义","score":5},{"point":"切线斜率","score":5},{"point":"例子正确","score":5}]},
+    {"id":"2024-1","document_id":"calculus-2024.pdf","page":1,"stem":"函数 f(x)=x^2 的导数是？","knowledge":["导数的计算"],"answer":"B","rubric":[{"point":"选 B","score":5}]},
+    {"id":"2024-2","document_id":"calculus-2024.pdf","page":1,"stem":"说明导数的定义、几何意义并给出例子。","knowledge":["导数的定义与几何意义"],"answer":"导数是函数增量与自变量增量之比的极限","rubric":[{"point":"极限定义","score":5},{"point":"切线斜率","score":5},{"point":"例子正确","score":5}]},
+    {"id":"2025-1","document_id":"calculus-2025.pdf","page":1,"stem":"函数 f(x)=x^2 的导数是？","knowledge":["导数的计算"],"answer":"B","rubric":[{"point":"选 B","score":5}]},
+    {"id":"2025-2","document_id":"calculus-2025.pdf","page":1,"stem":"说明导数的定义、几何意义并给出例子。","knowledge":["导数的定义与几何意义"],"answer":"导数是函数增量与自变量增量之比的极限","rubric":[{"point":"极限定义","score":5},{"point":"切线斜率","score":5},{"point":"例子正确","score":5}]}
+  ],
+  "variants": [
+    {"id":"power-cube-choice","valid":true,"stem":"函数 f(x)=x^3 的导数是？","answer":"3x^2","knowledge":["导数的计算"],"source":"derivatives.pptx","page":1,"reason":"幂函数求导规则支持；必须由独立教师复核后再作为生产评测标签。"},
+    {"id":"invalid-power-answer","valid":false,"stem":"函数 f(x)=x^3 的导数是？","answer":"2x","knowledge":["导数的计算"],"reason":"答案错误"}
+  ]
+}

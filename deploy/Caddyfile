@@ -1,0 +1,16 @@
+{
+    email {$PASSAI_TLS_EMAIL}
+}
+{$PASSAI_DOMAIN} {
+    request_body {
+        max_size 32MB
+    }
+    encode zstd gzip
+    header {
+        Strict-Transport-Security "max-age=31536000"
+        X-Content-Type-Options "nosniff"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        -Server
+    }
+    reverse_proxy api:8000
+}

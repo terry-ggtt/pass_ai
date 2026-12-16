@@ -1,0 +1,94 @@
+{
+  "scope": "one self-authored course, real variant; no human score",
+  "state": "succeeded",
+  "elapsed_ms": 5070.61,
+  "trace": [
+    {
+      "ms": 0.46,
+      "calls": [],
+      "stage": "analyze",
+      "status": "passed"
+    },
+    {
+      "ms": 2837.18,
+      "calls": [
+        {
+          "ms": 2765,
+          "cost": 0.007116,
+          "model": "deepseek-flash",
+          "cached": false,
+          "tokens": 5697
+        }
+      ],
+      "stage": "generate",
+      "status": "passed"
+    },
+    {
+      "ms": 19.98,
+      "calls": [],
+      "stage": "validate",
+      "status": "passed"
+    },
+    {
+      "ms": 10.56,
+      "calls": [],
+      "stage": "checkpoint",
+      "status": "passed"
+    },
+    {
+      "ms": 1856.57,
+      "calls": [
+        {
+          "ms": 1813,
+          "cost": 0.00368368,
+          "model": "deepseek-flash",
+          "cached": false,
+          "tokens": 3529
+        }
+      ],
+      "stage": "review",
+      "status": "passed"
+    }
+  ],
+  "retrieval": {
+    "mode": "bm25",
+    "bm25_ms": 6.689,
+    "chunking": "fixed",
+    "scope_ms": 3.697,
+    "total_ms": 19.272,
+    "parent_ms": 6.307
+  },
+  "failure": null,
+  "error": "",
+  "confirmed": false,
+  "validation": {
+    "steps": [],
+    "method": "unsupported",
+    "reason": "此题型或表达式暂无独立自动验算，需核对答案、条件与评分点。",
+    "status": "review_required"
+  },
+  "stem": "函数 $f(x)=x^3$ 的导数是？",
+  "answer": "A",
+  "options": {
+    "A": "$3x^2$",
+    "B": "$x^2$",
+    "C": "$3x^3$",
+    "D": "$3x$"
+  },
+  "review": {
+    "supported": true,
+    "type_match": true,
+    "explanation": "将原题 x^2 改为 x^3，按幂函数求导公式得 3x^2，答案 A；干扰项均有明确错误依据，难度仍为基础单考点。",
+    "clear_answer": true,
+    "novelty_match": true,
+    "ambiguity_notes": "选项唯一正确；干扰项分别漏乘系数、未降幂、降幂错误，无歧义。",
+    "knowledge_match": true,
+    "difficulty_basis": [
+      "单考点：幂函数求导公式 (x^n)'=nx^(n-1)",
+      "代入 n=3 得 3x^(3-1)=3x^2",
+      "需区分指数与系数，排除 x^2、3x^3、3x"
+    ],
+    "difficulty_match": true,
+    "structure_change": "parameters"
+  }
+}

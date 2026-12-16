@@ -1,0 +1,60 @@
+{
+  "dataset": "passai-self-authored-calculus-v1",
+  "curation_status": "provisional_project_reference_not_independently_human_signed",
+  "mode": "actual_pdf_parser_and_rule_baseline",
+  "reference_sha256": "03d815c7755c1ce5597632d0668c8f9872c343134aa935a72e7bb2af7952172b",
+  "metrics": {
+    "extraction_precision": 1.0,
+    "extraction_recall": 1.0,
+    "extraction_f1": 1.0,
+    "knowledge_mapping_accuracy": 1.0,
+    "recall_at_k": 1.0,
+    "precision_at_k": 1.0,
+    "mrr_at_k": 1.0,
+    "ndcg_at_k": 1.0,
+    "question_validity": 1.0,
+    "answer_accuracy": 1.0,
+    "cross_document_citation_accuracy": 1.0,
+    "citation_coverage": 1.0,
+    "duplicate_question_rate": 0.0,
+    "counts": {
+      "reference_questions": 6,
+      "predicted_questions": 6,
+      "matched_questions": 6,
+      "citations": 6,
+      "variants": 1
+    },
+    "warning": "精确答案指标只适用于可精确核对的固定样本；论述题需独立人工评分，不能据此宣称语义答案准确。"
+  },
+  "backtest": {
+    "cutoff": 2024,
+    "holdout_year": 2025,
+    "training_manifest": [
+      {
+        "grant_id": "calculus-2023.pdf",
+        "revision": 1
+      },
+      {
+        "grant_id": "calculus-2024.pdf",
+        "revision": 1
+      }
+    ],
+    "ranking": [
+      "导数的定义与几何意义",
+      "导数的计算"
+    ],
+    "recall_at_k": 1.0,
+    "precision_at_k": 1.0,
+    "mrr_at_k": 1.0,
+    "ndcg_at_k": 1.0,
+    "training_papers": 2,
+    "unstable": true,
+    "warning": "历史时间切分；未注明年份的教师重点不参与回测，防止未来信息泄漏。"
+  },
+  "unstable": true,
+  "limitations": [
+    "自编小样本，仅两个训练年份；不能代表真实高校考试质量。",
+    "参考标注由项目维护，尚无独立教师人工签署。",
+    "默认基线不是 LLM 质量评测；变式题未提供独立标签时有效率为空。"
+  ]
+}

@@ -1,0 +1,1 @@
+"""PassAI modular monolith."""

@@ -1,0 +1,46 @@
+{
+  "ready": {
+    "status": "ready",
+    "checks": {
+      "database": true,
+      "queue": true,
+      "retrieval": true
+    }
+  },
+  "documents": 5,
+  "dense": {
+    "evidence_count": 6,
+    "trace": {
+      "mode": "dense",
+      "chunking": "fixed",
+      "scope_ms": 1.915,
+      "dense_ms": 884.794,
+      "parent_ms": 3.212,
+      "total_ms": 889.98
+    }
+  },
+  "bm25": {
+    "evidence_count": 5,
+    "trace": {
+      "mode": "bm25",
+      "chunking": "fixed",
+      "scope_ms": 1.082,
+      "bm25_ms": 0.563,
+      "parent_ms": 1.927,
+      "total_ms": 3.898
+    }
+  },
+  "hybrid": {
+    "evidence_count": 6,
+    "trace": {
+      "mode": "hybrid",
+      "chunking": "fixed",
+      "scope_ms": 0.951,
+      "bm25_ms": 0.067,
+      "dense_ms": 44.643,
+      "rrf_ms": 0.019,
+      "parent_ms": 2.318,
+      "total_ms": 48.015
+    }
+  }
+}

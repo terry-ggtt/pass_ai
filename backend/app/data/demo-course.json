@@ -1,0 +1,337 @@
+{
+  "notice": "项目自编示例，年份用于演示统计，非真实历年试卷。预置校对不代表独立教师专家认证。",
+  "documents": [
+    {
+      "filename": "calculus-2023.pdf",
+      "kind": "paper",
+      "year": 2023,
+      "total_score": 20,
+      "pages": [
+        {
+          "page": 1,
+          "text": "高等数学测试样卷（自编，非真实历年试卷）\n考试年份：2023；总分：20 分。\n1. （选择题，5 分）函数 f(x)=x^2 的导数是？\nA. x B. 2x C. x^3 D. 2\n知识点：导数的计算。参考答案：B。\n2. （简答题，15 分）说明导数的定义、几何意义并给出例子。\n知识点：导数的定义与几何意义。\n参考答案：导数是函数增量与自变量增量之比的极限。\n几何意义是曲线在该点的切线斜率。\n例如 f(x)=x^2 在 x=1 处的导数为 2。\n评分点：正确给出极限定义 5 分；说明切线斜率 5 分；例子正确 5 分。",
+          "method": "pdf_text"
+        }
+      ],
+      "extraction": {
+        "year": 2023,
+        "total_score": 20.0,
+        "questions": [
+          {
+            "year": 2023,
+            "type": "choice",
+            "stem": "函数 f(x)=x^2 的导数是？",
+            "score": 5.0,
+            "knowledge": [
+              "导数的计算"
+            ],
+            "source": {
+              "page": 1,
+              "quote": "导数"
+            },
+            "options": {
+              "A": "x",
+              "B": "2x",
+              "C": "x^3",
+              "D": "2"
+            },
+            "reference_answer": "B",
+            "answer_source": {
+              "page": 1,
+              "quote": "参考答案：B"
+            },
+            "rubric": [],
+            "children": [],
+            "difficulty": "easy"
+          },
+          {
+            "year": 2023,
+            "type": "short",
+            "stem": "说明导数的定义、几何意义并给出例子。",
+            "score": 15.0,
+            "knowledge": [
+              "导数的定义与几何意义"
+            ],
+            "source": {
+              "page": 1,
+              "quote": "几何意义"
+            },
+            "options": {},
+            "reference_answer": "导数是函数增量与自变量增量之比的极限；几何意义是切线斜率。例如 f(x)=x^2 在 x=1 处的导数为 2。",
+            "answer_source": {
+              "page": 1,
+              "quote": "切线斜率"
+            },
+            "rubric": [
+              {
+                "point": "极限定义",
+                "score": 5.0,
+                "evidence": "函数增量与自变量增量之比的极限"
+              },
+              {
+                "point": "切线斜率",
+                "score": 5.0,
+                "evidence": "切线斜率"
+              },
+              {
+                "point": "具体函数例子",
+                "score": 5.0,
+                "evidence": "导数为 2"
+              }
+            ],
+            "children": [],
+            "difficulty": "medium"
+          }
+        ],
+        "signals": [],
+        "warnings": []
+      }
+    },
+    {
+      "filename": "calculus-2024.pdf",
+      "kind": "paper",
+      "year": 2024,
+      "total_score": 20,
+      "pages": [
+        {
+          "page": 1,
+          "text": "高等数学测试样卷（自编，非真实历年试卷）\n考试年份：2024；总分：20 分。\n1. （选择题，5 分）函数 f(x)=x^2 的导数是？\nA. x B. 2x C. x^3 D. 2\n知识点：导数的计算。参考答案：B。\n2. （简答题，15 分）说明导数的定义、几何意义并给出例子。\n知识点：导数的定义与几何意义。\n参考答案：导数是函数增量与自变量增量之比的极限。\n几何意义是曲线在该点的切线斜率。\n例如 f(x)=x^2 在 x=1 处的导数为 2。\n评分点：正确给出极限定义 5 分；说明切线斜率 5 分；例子正确 5 分。",
+          "method": "pdf_text"
+        }
+      ],
+      "extraction": {
+        "year": 2024,
+        "total_score": 20.0,
+        "questions": [
+          {
+            "year": 2024,
+            "type": "choice",
+            "stem": "函数 f(x)=x^2 的导数是？",
+            "score": 5.0,
+            "knowledge": [
+              "导数的计算"
+            ],
+            "source": {
+              "page": 1,
+              "quote": "导数"
+            },
+            "options": {
+              "A": "x",
+              "B": "2x",
+              "C": "x^3",
+              "D": "2"
+            },
+            "reference_answer": "B",
+            "answer_source": {
+              "page": 1,
+              "quote": "参考答案：B"
+            },
+            "rubric": [],
+            "children": [],
+            "difficulty": "easy"
+          },
+          {
+            "year": 2024,
+            "type": "short",
+            "stem": "说明导数的定义、几何意义并给出例子。",
+            "score": 15.0,
+            "knowledge": [
+              "导数的定义与几何意义"
+            ],
+            "source": {
+              "page": 1,
+              "quote": "几何意义"
+            },
+            "options": {},
+            "reference_answer": "导数是函数增量与自变量增量之比的极限；几何意义是切线斜率。例如 f(x)=x^2 在 x=1 处的导数为 2。",
+            "answer_source": {
+              "page": 1,
+              "quote": "切线斜率"
+            },
+            "rubric": [
+              {
+                "point": "极限定义",
+                "score": 5.0,
+                "evidence": "函数增量与自变量增量之比的极限"
+              },
+              {
+                "point": "切线斜率",
+                "score": 5.0,
+                "evidence": "切线斜率"
+              },
+              {
+                "point": "具体函数例子",
+                "score": 5.0,
+                "evidence": "导数为 2"
+              }
+            ],
+            "children": [],
+            "difficulty": "medium"
+          }
+        ],
+        "signals": [],
+        "warnings": []
+      }
+    },
+    {
+      "filename": "calculus-2025.pdf",
+      "kind": "paper",
+      "year": 2025,
+      "total_score": 20,
+      "pages": [
+        {
+          "page": 1,
+          "text": "高等数学测试样卷（自编，非真实历年试卷）\n考试年份：2025；总分：20 分。\n1. （选择题，5 分）函数 f(x)=x^2 的导数是？\nA. x B. 2x C. x^3 D. 2\n知识点：导数的计算。参考答案：B。\n2. （简答题，15 分）说明导数的定义、几何意义并给出例子。\n知识点：导数的定义与几何意义。\n参考答案：导数是函数增量与自变量增量之比的极限。\n几何意义是曲线在该点的切线斜率。\n例如 f(x)=x^2 在 x=1 处的导数为 2。\n评分点：正确给出极限定义 5 分；说明切线斜率 5 分；例子正确 5 分。",
+          "method": "pdf_text"
+        }
+      ],
+      "extraction": {
+        "year": 2025,
+        "total_score": 20.0,
+        "questions": [
+          {
+            "year": 2025,
+            "type": "choice",
+            "stem": "函数 f(x)=x^2 的导数是？",
+            "score": 5.0,
+            "knowledge": [
+              "导数的计算"
+            ],
+            "source": {
+              "page": 1,
+              "quote": "导数"
+            },
+            "options": {
+              "A": "x",
+              "B": "2x",
+              "C": "x^3",
+              "D": "2"
+            },
+            "reference_answer": "B",
+            "answer_source": {
+              "page": 1,
+              "quote": "参考答案：B"
+            },
+            "rubric": [],
+            "children": [],
+            "difficulty": "easy"
+          },
+          {
+            "year": 2025,
+            "type": "short",
+            "stem": "说明导数的定义、几何意义并给出例子。",
+            "score": 15.0,
+            "knowledge": [
+              "导数的定义与几何意义"
+            ],
+            "source": {
+              "page": 1,
+              "quote": "几何意义"
+            },
+            "options": {},
+            "reference_answer": "导数是函数增量与自变量增量之比的极限；几何意义是切线斜率。例如 f(x)=x^2 在 x=1 处的导数为 2。",
+            "answer_source": {
+              "page": 1,
+              "quote": "切线斜率"
+            },
+            "rubric": [
+              {
+                "point": "极限定义",
+                "score": 5.0,
+                "evidence": "函数增量与自变量增量之比的极限"
+              },
+              {
+                "point": "切线斜率",
+                "score": 5.0,
+                "evidence": "切线斜率"
+              },
+              {
+                "point": "具体函数例子",
+                "score": 5.0,
+                "evidence": "导数为 2"
+              }
+            ],
+            "children": [],
+            "difficulty": "medium"
+          }
+        ],
+        "signals": [],
+        "warnings": []
+      }
+    },
+    {
+      "filename": "derivatives.pptx",
+      "kind": "slides",
+      "year": null,
+      "total_score": null,
+      "pages": [
+        {
+          "page": 1,
+          "text": "导数：定义、计算与应用\n重点：导数的定义与几何意义\n导数是增量比的极限，表示切线斜率。\n导数的计算：x^n 的导数是 n*x^(n-1)。\n以 x^2 为例，导数是 2x。",
+          "method": "pptx"
+        }
+      ],
+      "extraction": {
+        "year": null,
+        "total_score": null,
+        "questions": [],
+        "signals": [
+          {
+            "knowledge": "导数的定义与几何意义",
+            "level": "key",
+            "source": {
+              "page": 1,
+              "quote": "导数的定义与几何意义"
+            }
+          },
+          {
+            "knowledge": "导数的计算",
+            "level": "key",
+            "source": {
+              "page": 1,
+              "quote": "导数的计算"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "filename": "teacher-focus.docx",
+      "kind": "teacher_focus",
+      "year": null,
+      "total_score": null,
+      "pages": [
+        {
+          "page": 1,
+          "text": "教师重点（自编测试资料）\n本份资料覆盖本次测试全部重点。\n导数的定义与几何意义是明确必考内容，必须能说明极限定义和切线斜率，并给出具体函数例子。\n导数的计算是重点，需熟练掌握幂函数求导。",
+          "method": "docx_logical_page"
+        }
+      ],
+      "extraction": {
+        "year": null,
+        "total_score": null,
+        "questions": [],
+        "signals": [
+          {
+            "knowledge": "导数的定义与几何意义",
+            "level": "explicit",
+            "source": {
+              "page": 1,
+              "quote": "导数的定义与几何意义"
+            }
+          },
+          {
+            "knowledge": "导数的计算",
+            "level": "explicit",
+            "source": {
+              "page": 1,
+              "quote": "导数的计算"
+            }
+          }
+        ],
+        "warnings": []
+      }
+    }
+  ]
+}

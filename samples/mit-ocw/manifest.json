@@ -1,0 +1,29 @@
+[
+  {
+    "file": "mit-calculus-2005-exam.pdf",
+    "course_year": "2005",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2005/f7bedab680c40c213f44582f79379d76_ocw01f05exam1.pdf",
+    "course_page": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2005/download/",
+    "copyright": "Massachusetts Institute of Technology / named instructors",
+    "license": "CC BY-NC-SA 4.0; verify resource-specific credits",
+    "sha256": "15b210641b9542b38460f1b1b9b03aa1904bd7c6380318c66ed2687cb5a3a1e2"
+  },
+  {
+    "file": "mit-calculus-2006-exam.pdf",
+    "course_year": "2006",
+    "source": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/exam1.pdf",
+    "course_page": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/download/",
+    "copyright": "Massachusetts Institute of Technology / named instructors",
+    "license": "CC BY-NC-SA 4.0; verify resource-specific credits",
+    "sha256": "3fa0ad8149bcc599884e1e1e090d0c31234486756cb4c25013f4d4a9e0e7815f"
+  },
+  {
+    "file": "mit-calculus-2010-exam.pdf",
+    "course_year": "2010",
+    "source": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/887263248c3f66128de1205f06993524_MIT18_01SCF10_exam1.pdf",
+    "course_page": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/download/",
+    "copyright": "Massachusetts Institute of Technology / named instructors",
+    "license": "CC BY-NC-SA 4.0; verify resource-specific credits",
+    "sha256": "ac04ce60dde0fca934baa137567f47958cb4a81a6655889a2ef8aef43219f2d8"
+  }
+]

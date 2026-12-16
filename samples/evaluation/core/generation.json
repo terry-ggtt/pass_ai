@@ -1,0 +1,9 @@
+{
+  "version":"arithmetic-v1", "status":"synthetic",
+  "items":[
+    {"id":"a1","type":"choice","stem":"计算 12+5*3","options":{"A":"51","B":"27","C":"29"},"expected":"B"},
+    {"id":"a2","type":"true_false","stem":"判断：7*8=54","expected":"false"},
+    {"id":"a3","type":"fill","stem":"计算 36/4+8","expected":"17"},
+    {"id":"a4","type":"choice","stem":"计算 (15-3)*4","options":{"A":"3","B":"48","C":"60"},"expected":"B"}
+  ]
+}

@@ -1,0 +1,11 @@
+# Optional predownloaded weights. The host directory is read-only in every runtime.
+x-weights: &weights
+  - ./data/models:/app/data/models:ro
+services:
+  model-init:
+    volumes: *weights
+    command: ["python", "-c", "from pathlib import Path; root=Path('/app/data/models/bge-small-zh-v1.5'); assert all((root/n).is_file() for n in ('model_optimized.onnx','tokenizer.json','config.json','PASSAI_REVISION'))"]
+  api:
+    volumes: *weights
+  worker:
+    volumes: *weights

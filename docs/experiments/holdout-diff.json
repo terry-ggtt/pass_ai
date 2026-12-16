@@ -1,0 +1,90 @@
+{
+  "before": "baseline",
+  "after": "sparse",
+  "delta": {
+    "recall_at_k": 0.3125,
+    "precision_at_k": 0.125,
+    "mrr_at_k": 0.1875,
+    "ndcg_at_k": 0.22559,
+    "p50_ms": -36.09,
+    "p95_ms": -47.92
+  },
+  "regressions": [],
+  "badcases_and_changes": [
+    {
+      "id": "os14",
+      "before": [
+        "21",
+        "15",
+        "16"
+      ],
+      "after": [
+        "31",
+        "17",
+        "15"
+      ],
+      "ndcg_delta": 1.0,
+      "miss": false
+    },
+    {
+      "id": "os15",
+      "before": [
+        "19",
+        "27",
+        "23"
+      ],
+      "after": [
+        "7",
+        "27",
+        "21"
+      ],
+      "ndcg_delta": 0.0,
+      "miss": false
+    },
+    {
+      "id": "os16",
+      "before": [
+        "28",
+        "37",
+        "19"
+      ],
+      "after": [
+        "28",
+        "37",
+        "9"
+      ],
+      "ndcg_delta": 0.0,
+      "miss": false
+    },
+    {
+      "id": "ml15",
+      "before": [
+        "15",
+        "13",
+        "66"
+      ],
+      "after": [
+        "47",
+        "14",
+        "15"
+      ],
+      "ndcg_delta": 0.63093,
+      "miss": false
+    },
+    {
+      "id": "ml16",
+      "before": [
+        "7",
+        "21",
+        "20"
+      ],
+      "after": [
+        "7",
+        "6",
+        "20"
+      ],
+      "ndcg_delta": 0.17377,
+      "miss": false
+    }
+  ]
+}

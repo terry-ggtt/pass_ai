@@ -1,0 +1,96 @@
+name: passai-production
+x-app: &app
+  image: passai:${PASSAI_IMAGE_TAG:-1.0.0}
+  build:
+    context: .
+    args:
+      WITH_RERANKER: ${PASSAI_WITH_RERANKER:-0}
+  env_file:
+    - ${PASSAI_RUNTIME_ENV:-.env.production}
+  environment:
+    PASSAI_DATABASE_URL: postgresql+psycopg://passai:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the deployment env file}@postgres:5432/passai?connect_timeout=5
+    PASSAI_REDIS_URL: redis://redis:6379/0
+    PASSAI_QDRANT_URL: http://qdrant:6333
+    PASSAI_STORAGE: /app/data/files
+    PASSAI_IDENTITY_STORAGE: /app/data/identity-private
+    PASSAI_MAIL_OUTBOX: /app/data/mail-private
+    PASSAI_EMBEDDING_LOCAL_PATH: /app/data/models/bge-small-zh-v1.5
+  volumes:
+    - files:/app/data/files
+    - identity:/app/data/identity-private
+    - mail:/app/data/mail-private
+    - models:/app/data/models
+  init: true
+  security_opt: [no-new-privileges:true]
+  cap_drop: [ALL]
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options: {max-size: 10m, max-file: '3'}
+services:
+  postgres:
+    image: postgres:17-alpine
+    ports: ['127.0.0.1:${PASSAI_POSTGRES_PORT:-55433}:5432']
+    environment:
+      POSTGRES_USER: passai
+      POSTGRES_DB: passai
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    command: [postgres, -c, log_min_duration_statement=500, -c, log_parameter_max_length=0, -c, log_parameter_max_length_on_error=0]
+    healthcheck: {test: [CMD-SHELL, 'pg_isready -U passai -d passai'], interval: 5s, timeout: 3s, retries: 20}
+    restart: unless-stopped
+  redis:
+    image: redis:7-alpine
+    command: [redis-server, --maxmemory, 128mb, --maxmemory-policy, noeviction, --save, '', --appendonly, 'no']
+    healthcheck: {test: [CMD, redis-cli, ping], interval: 5s, timeout: 3s, retries: 20}
+    restart: unless-stopped
+  qdrant:
+    image: qdrant/qdrant:v1.15.5
+    volumes: [qdrantdata:/qdrant/storage]
+    restart: unless-stopped
+  migrate:
+    <<: *app
+    command: [python, scripts/bootstrap.py]
+    depends_on:
+      postgres: {condition: service_healthy}
+    restart: 'no'
+    healthcheck: {disable: true}
+  model-init:
+    <<: *app
+    command: [python, scripts/download_embedding.py]
+    restart: 'no'
+    healthcheck: {disable: true}
+  api:
+    <<: *app
+    ports: ['${PASSAI_HTTP_BIND:-127.0.0.1}:${PASSAI_HTTP_PORT:-8000}:8000']
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+      model-init: {condition: service_completed_successfully}
+      qdrant: {condition: service_started}
+  worker:
+    <<: *app
+    command: [python, -m, app.jobs]
+    healthcheck: {test: [CMD, python, scripts/worker_health.py], interval: 20s, timeout: 5s, start_period: 30s}
+    depends_on:
+      api: {condition: service_healthy}
+  edge:
+    image: caddy:2-alpine
+    profiles: [https]
+    environment:
+      PASSAI_DOMAIN: ${PASSAI_DOMAIN:-localhost}
+      PASSAI_TLS_EMAIL: ${PASSAI_TLS_EMAIL:-}
+    volumes: [./deploy/Caddyfile:/etc/caddy/Caddyfile:ro, caddydata:/data, caddyconfig:/config]
+    ports: ['80:80', '443:443']
+    depends_on:
+      api: {condition: service_healthy}
+    restart: unless-stopped
+volumes:
+  pgdata:
+  files:
+  identity:
+  mail:
+  models:
+  qdrantdata:
+  caddydata:
+  caddyconfig:

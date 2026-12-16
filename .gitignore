@@ -1,12 +1,15 @@
-# Python-generated files
+.venv/
 __pycache__/
-*.py[oc]
-build/
-dist/
-wheels/
-*.egg-info
-
-# Virtual environments
-.venv
-
+.pytest_cache/
 .env
+.env.*
+!.env.example
+!.env.production.example
+/data/
+node_modules/
+dist/
+test-results/
+playwright-report/
+*.db
+
+samples/mit-ocw/*.pdf

@@ -1,0 +1,44 @@
+{
+  "version": "demo-v1",
+  "sources": {
+    "demo": {
+      "name": "操作系统自编示例",
+      "pages": [
+        {
+          "page": 1,
+          "text": "第一章 进程管理\n1. 进程进入临界区需要满足什么条件？\n答案：同一时刻至多有一个进程进入同一个临界区。"
+        },
+        {
+          "page": 2,
+          "text": "第二章 存储管理\n1. 如何计算页号？\n解答：设逻辑地址为 $A$，页长为 $S$，则页号为 $\\lfloor A/S\\rfloor$。\n| 地址 | 页长 |\n| 2048 | 1024 |"
+        },
+        {
+          "page": 3,
+          "text": "第三章 文件系统\n知识点：索引节点保存文件元数据。"
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "d1",
+      "course": "demo",
+      "split": "dev",
+      "status": "synthetic",
+      "query": "临界区能让几个进程同时进入？",
+      "relevance": {
+        "1": 2
+      }
+    },
+    {
+      "id": "d2",
+      "course": "demo",
+      "split": "dev",
+      "status": "synthetic",
+      "query": "根据逻辑地址与页长计算页号",
+      "relevance": {
+        "2": 2
+      }
+    }
+  ]
+}
